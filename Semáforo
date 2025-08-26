@@ -1,0 +1,80 @@
+int ledvermelho1 = 2;
+int ledamarelo1 = 4;
+int ledverde1 = 5;
+int ledvermelho2 = 18;
+int ledamarelo2 = 19;
+int ledverde2 = 21;
+int ledpedvermelho = 13;
+int ledpedverde = 12;
+
+void setup(){
+  pinMode(ledvermelho1, OUTPUT);
+  pinMode(ledamarelo1, OUTPUT);
+  pinMode(ledverde1, OUTPUT);
+  pinMode(ledvermelho2, OUTPUT);
+  pinMode(ledamarelo2, OUTPUT);
+  pinMode(ledverde2, OUTPUT);
+  pinMode(ledpedvermelho, OUTPUT);
+  pinMode(ledpedverde, OUTPUT);
+}
+
+void loop(){
+  // 1️⃣ FASE INICIAL — AMBOS VERMELHOS — PEDRESTRES VERDE (TRAVESSIA SEGURA)
+  digitalWrite(ledverde1, 0);
+  digitalWrite(ledamarelo1, 0);
+  digitalWrite(ledvermelho1, 1);
+
+  digitalWrite(ledverde2, 0);
+  digitalWrite(ledamarelo2, 0);
+  digitalWrite(ledvermelho2, 1);
+
+  digitalWrite(ledpedverde, 1);      // Pedestre pode atravessar
+  digitalWrite(ledpedvermelho, 0);
+  delay(3000); // Tempo seguro para travessia
+
+  // 🔴 Assim que um semáforo muda, pedestre deve parar
+  digitalWrite(ledpedverde, 0);
+  digitalWrite(ledpedvermelho, 1);
+
+  // 2️⃣ SEMÁFORO 1 VERDE / SEMÁFORO 2 VERMELHO — PEDRESTRES VERMELHO
+  digitalWrite(ledverde1, 1);
+  digitalWrite(ledamarelo1, 0);
+  digitalWrite(ledvermelho1, 0);
+
+  digitalWrite(ledverde2, 0);
+  digitalWrite(ledamarelo2, 0);
+  digitalWrite(ledvermelho2, 1);
+  delay(2500); // 2,5 segundos
+
+  // 3️⃣ SEMÁFORO 1 AMARELO / SEMÁFORO 2 VERMELHO
+  digitalWrite(ledverde1, 0);
+  digitalWrite(ledamarelo1, 1);
+  digitalWrite(ledvermelho1, 0);
+
+  digitalWrite(ledverde2, 0);
+  digitalWrite(ledamarelo2, 0);
+  digitalWrite(ledvermelho2, 1);
+  delay(500); // 0,5 segundos
+
+  // 4️⃣ SEMÁFORO 1 VERMELHO / SEMÁFORO 2 VERDE
+  digitalWrite(ledverde1, 0);
+  digitalWrite(ledamarelo1, 0);
+  digitalWrite(ledvermelho1, 1);
+
+  digitalWrite(ledverde2, 1);
+  digitalWrite(ledamarelo2, 0);
+  digitalWrite(ledvermelho2, 0);
+  delay(2500); // 2,5 segundos
+
+  // 5️⃣ SEMÁFORO 1 VERMELHO / SEMÁFORO 2 AMARELO
+  digitalWrite(ledverde1, 0);
+  digitalWrite(ledamarelo1, 0);
+  digitalWrite(ledvermelho1, 1);
+
+  digitalWrite(ledverde2, 0);
+  digitalWrite(ledamarelo2, 1);
+  digitalWrite(ledvermelho2, 0);
+  delay(500); // 0,5 segundos
+
+  // Volta ao início com os dois vermelhos e pedestre verde novamente
+}
